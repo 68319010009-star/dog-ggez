@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dogggez — เคนเนลลูกสุนัขแท้</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" stroke="#C9A227" stroke-width="1.5"/><path d="M16 30c0-6 3.5-11 8-11s8 5 8 11" stroke="#F1E9D8" stroke-width="1.6" stroke-linecap="round"/><circle cx="19" cy="17" r="2.6" fill="#F1E9D8"/><circle cx="29" cy="17" r="2.6" fill="#F1E9D8"/><ellipse cx="24" cy="27" rx="2.3" ry="1.8" fill="#C9A227"/></svg>
+    <div class="brand-text"><b>dogggez</b><span>DOGGGEZ KENNEL EST. 2018</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#shop">สุนัขในเคนเนล</a>
+    <a href="#trust">ทำไมต้องเรา</a>
+    <a href="#contact">ติดต่อ</a>
+    <a href="#" onclick="toggleLoginModal(true)">เข้าสู่ระบบ</a>
+  </div>
+  <button class="cart-btn" onclick="toggleDrawer(true)">
+    ตะกร้า <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">● เคนเนลรับรอง — มีใบเพ็ดดีกรีทุกตัว</div>
+    <h1>ลูกสุนัขแท้<br><em>เลี้ยงด้วยมือ</em> ส่งตรงถึงบ้าน</h1>
+    <p>ทุกตัวคลอดและเลี้ยงในเคนเนลของเราเอง ตรวจสุขภาพโดยสัตวแพทย์ วัคซีนครบตามวัย พร้อมใบรับรองสายพันธุ์ ก่อนถึงมือคุณ</p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn-primary">ดูสุนัขทั้งหมด</a>
+      <a href="#contact" class="btn-ghost">นัดชมเคนเนล</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>7</b><span>สายพันธุ์<br>พร้อมส่งต่อ</span></div>
+      <div><b>100%</b><span>วัคซีน<br>ครบตามโปรแกรม</span></div>
+      <div><b>8 ปี</b><span>ประสบการณ์<br>เพาะเลี้ยง</span></div>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-top">
+      <span class="mono">ใบรับรอง NO. DGZ-014</span>
+      <div class="seal">แท้<br>100%</div>
+    </div>
+    <div class="hero-dog-frame">
+      <svg viewBox="0 0 100 100" fill="none"><path d="M30 62c0-16 9-28 20-28s20 12 20 28" stroke="#F1E9D8" stroke-width="2.4" stroke-linecap="round"/><path d="M34 38c-4-8-2-16 3-18 3 6 2 12-1 17" stroke="#F1E9D8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 38c4-8 2-16-3-18-3 6-2 12 1 17" stroke="#F1E9D8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="42" r="3" fill="#C9A227"/><circle cx="57" cy="42" r="3" fill="#C9A227"/><ellipse cx="50" cy="52" rx="3.4" ry="2.6" fill="#F1E9D8"/><path d="M45 57c1.5 2 8 2 10 0" stroke="#F1E9D8" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <h3>โกลเด้น รีทรีฟเวอร์ "มะม่วง"</h3>
+    <p class="breed">Golden Retriever · เพศเมีย · อายุ 9 สัปดาห์</p>
+    <div class="hero-card-row"><span>ราคาเริ่มต้น</span><b>18,900 บาท</b></div>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <div class="chip-group" id="chipGroup"></div>
+  <select class="sort-select" id="sortSelect" onchange="render()">
+    <option value="default">เรียงตาม: แนะนำ</option>
+    <option value="price-asc">ราคา: ต่ำ → สูง</option>
+    <option value="price-desc">ราคา: สูง → ต่ำ</option>
+    <option value="age-asc">อายุ: น้อย → มาก</option>
+  </select>
+</div>
+
+<div class="section-head" id="shop">
+  <div>
+    <div class="eyebrow">รหัสประจำเคนเนล DGZ-001 ถึง DGZ-018</div>
+    <h2>สุนัขในเคนเนลตอนนี้</h2>
+    <p>ทุกตัวคลอดในเคนเนล มีประวัติสุขภาพและใบเพ็ดดีกรีจากพ่อแม่พันธุ์ที่จดทะเบียน</p>
+  </div>
+</div>
+<div class="grid" id="grid"></div>
+
+<section class="trust" id="trust">
+  <!-- ส่วน Trust เหมือนเดิม -->
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.6-9.5-9C.5 8 2 3.5 6 3c2.5-.3 4.5 1.2 6 3.5C13.5 4.2 15.5 2.7 18 3c4 .5 5.5 5 3.5 9-2.5 4.4-9.5 9-9.5 9Z"/></svg>
+    <div><h4>ตรวจสุขภาพโดยสัตวแพทย์</h4><p>ทุกตัวผ่านการตรวจร่างกายและถ่ายพยาธิก่อนส่งมอบ</p></div>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 6v6c0 5 4 8.6 9 10 5-1.4 9-5 9-10V6l-9-4Z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><h4>ใบเพ็ดดีกรีของแท้</h4><p>ตรวจสอบสายพันธุ์และประวัติพ่อแม่พันธุ์ได้ทุกตัว</p></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h5>dogggez</h5>
+      <p>เคนเนลเพาะเลี้ยงสุนัขแท้ขนาดเล็ก ก่อตั้งปี 2561<br>ดูแลพ่อแม่พันธุ์และลูกสุนัขด้วยมาตรฐานเดียวกับที่เราอยากได้รับ</p>
+    </div>
+    <div>
+      <h5>ติดต่อ</h5>
+      <p>โทร: 08X-XXX-XXXX<br>LINE: @dogggez-kennel<br>เปิดทุกวัน 09:00–18:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 dogggez — เว็บไซต์ตัวอย่าง</span>
+    <span class="mono">DGZ · KENNEL REGISTRY</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleDrawer(false)"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>ตะกร้าของคุณ</h3>
+    <button class="close-btn" onclick="toggleDrawer(false)">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>ยอดรวม</span><b id="drawerTotal">0 บาท</b></div>
+    <button class="checkout-btn" onclick="checkout()">ติดต่อเพื่อสั่งจอง (ใช้ JWT Auth)</button>
+  </div>
+</div>
+<div class="modal-overlay" id="loginModal" onclick="closeLoginModal(event)">
+  <div class="modal-content">
+    <button class="close-modal-btn" onclick="toggleLoginModal(false)">×</button>
+    <h2 id="modalTitle">เข้าสู่ระบบ</h2>
+    
+    <form id="loginForm" onsubmit="handleAuth(event)">
+      <div class="input-group">
+        <label>ชื่อผู้ใช้งาน</label>
+        <input type="text" id="usernameInput" required placeholder="กรอกชื่อผู้ใช้งาน">
+      </div>
+      <div class="input-group">
+        <label>รหัสผ่าน</label>
+        <input type="password" id="passwordInput" required placeholder="กรอกรหัสผ่าน">
+      </div>
+      <button type="submit" class="btn-primary" id="submitBtn" style="width: 100%; margin-top: 10px;">ล็อกอิน</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 15px; font-size: 13px;">
+      <a href="#" id="toggleAuthMode" onclick="toggleMode(event)" style="color: var(--gold); text-decoration: none; font-weight: bold;">ยังไม่มีบัญชี? สมัครสมาชิก</a>
+    </p>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
